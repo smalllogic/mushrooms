@@ -1,0 +1,48 @@
+<% content_for :header do %>
+  Subscribers List
+<% end %>
+
+<div class="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="bg-gray-50 border-b border-gray-100">
+        <tr>
+          <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">ID</th>
+          <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Email Address</th>
+          <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Subscription Date</th>
+          <th class="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <% @subscribers.each do |subscriber| %>
+          <tr class="hover:bg-gray-50 transition-colors">
+            <td class="px-6 py-4 text-sm text-gray-500 font-mono"><%= subscriber.id %></td>
+            <td class="px-6 py-4">
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 mr-3">
+                  <i class="fas fa-envelope text-xs"></i>
+                </div>
+                <span class="text-sm font-medium text-gray-900"><%= subscriber.email %></span>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-sm text-gray-500">
+              <%= subscriber.created_at.strftime("%Y-%m-%d %H:%M") %>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <%= link_to admin_subscriber_path(subscriber), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "text-red-400 hover:text-red-600 transition-colors p-2" do %>
+                <i class="fas fa-trash-can"></i>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+        <% if @subscribers.empty? %>
+          <tr>
+            <td colspan="4" class="px-6 py-12 text-center text-gray-400 italic">
+              No subscribers found yet.
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

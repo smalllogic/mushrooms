@@ -22,7 +22,6 @@
       <!-- Actions & Mobile Button -->
       <div class="flex items-center space-x-2">
         <div class="hidden sm:flex items-center space-x-2">
-          <a href="#" class="bg-emerald-600 text-white hover:bg-emerald-500 px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap shadow-sm">Subscribe</a>
           <% unless user_signed_in? %>
             <%= link_to "Sign in", new_user_session_path, class: "text-gray-600 hover:text-emerald-600 px-3 py-2 text-sm font-medium" %>
           <% end %>
@@ -57,9 +56,6 @@
       <a href="<%= charity_educations_path %>" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-emerald-600 hover:bg-gray-50 transition-colors">Charity & Education Work</a>
     </div>
     <div class="pt-4 pb-3 border-t border-gray-200">
-      <div class="flex items-center px-5 space-x-3 mb-3">
-        <a href="#" class="flex-grow text-center bg-emerald-600 text-white px-4 py-2 rounded-md text-base font-medium shadow-sm">Subscribe</a>
-      </div>
       <div class="px-2 space-y-1">
         <% unless user_signed_in? %>
           <%= link_to "Sign in", new_user_session_path, class: "block px-3 py-2 rounded-md text-base font-medium text-gray-600 hover:bg-gray-50" %>

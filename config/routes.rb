@@ -1,7 +1,10 @@
 Rails.application.routes.draw do
   devise_for :users
   
+  resources :subscribers, only: [:create]
+  
   namespace :admin do
+    resources :subscribers, only: [:index, :destroy]
     resources :clinical_use_categories
     resources :clinical_uses
     resources :charity_education_categories

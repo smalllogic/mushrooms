@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_28_082501) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_29_021808) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -70,11 +70,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_28_082501) do
     t.bigint "article_category_id", null: false
     t.text "content"
     t.datetime "created_at", null: false
+    t.boolean "featured"
     t.text "meta_description"
     t.string "meta_keywords"
     t.string "meta_title"
     t.string "slug"
     t.text "summary"
+    t.string "tags"
     t.string "title"
     t.datetime "updated_at", null: false
     t.index ["article_category_id"], name: "index_articles_on_article_category_id"
@@ -229,6 +231,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_28_082501) do
     t.index ["is_leaf"], name: "index_species_categories_on_is_leaf"
     t.index ["parent_id"], name: "index_species_categories_on_parent_id"
     t.index ["slug"], name: "index_species_categories_on_slug"
+  end
+
+  create_table "subscribers", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email"
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_subscribers_on_email", unique: true
   end
 
   create_table "testing_qualities", force: :cascade do |t|

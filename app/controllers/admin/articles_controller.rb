@@ -2,7 +2,7 @@ class Admin::ArticlesController < Admin::BaseController
   before_action :set_article, only: %i[edit update destroy]
 
   def index
-    @articles = Article.all.includes(:article_category)
+    @articles = Article.all.includes(:article_category).latest.page(params[:page]).per(20)
   end
 
   def new
@@ -41,6 +41,6 @@ class Admin::ArticlesController < Admin::BaseController
   end
 
   def article_params
-    params.require(:article).permit(:title, :summary, :content, :article_category_id, :slug, :meta_title, :meta_description, :meta_keywords)
+    params.require(:article).permit(:title, :summary, :content, :article_category_id, :slug, :meta_title, :meta_description, :meta_keywords, :featured, :tags)
   end
 end

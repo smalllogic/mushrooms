@@ -41,7 +41,7 @@ gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 1.2"
-
+# gem "acts-as-taggable-on", "~> 12.0" # Not compatible with Rails 8.1 yet
 gem "devise"
 
 group :development, :test do
@@ -68,3 +68,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "kaminari", "~> 1.2"

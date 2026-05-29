@@ -1,0 +1,41 @@
+<div class="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex items-center" data-controller="subscribe">
+  <!-- 浮动按钮 -->
+  <button 
+    data-action="click->subscribe#toggle"
+    class="bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-1 rounded-l-lg shadow-lg transition-all flex flex-col items-center space-y-2 group"
+  >
+    <i class="fas fa-paper-plane group-hover:scale-110 transition-transform"></i>
+    <span class="[writing-mode:vertical-rl] text-xs font-bold tracking-widest uppercase py-1">Subscribe</span>
+  </button>
+
+  <!-- 展开的面板 -->
+  <div 
+    data-subscribe-target="panel"
+    class="hidden bg-white border border-gray-200 shadow-2xl rounded-l-xl p-6 w-72 transform transition-all duration-300 translate-x-0"
+  >
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="font-bold text-gray-800 flex items-center">
+        <i class="fas fa-envelope-open-text text-emerald-600 mr-2"></i> Stay Updated
+      </h3>
+      <button data-action="click->subscribe#toggle" class="text-gray-400 hover:text-gray-600">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <p class="text-xs text-gray-500 mb-4">Subscribe to our newsletter for the latest medicinal mushroom research.</p>
+
+    <%= form_with model: Subscriber.new, url: subscribers_path, data: { action: "submit->subscribe#submit" } do |f| %>
+      <div class="space-y-3">
+        <%= f.email_field :email, placeholder: "Your email address", required: true, 
+            class: "w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all" %>
+        
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold py-2 rounded-lg transition-all shadow-md flex items-center justify-center space-x-2">
+          <span>Subscribe Now</span>
+          <i class="fas fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+    <% end %>
+
+    <div data-subscribe-target="message" class="hidden mt-4 p-2 text-center text-xs rounded-lg"></div>
+  </div>
+</div>

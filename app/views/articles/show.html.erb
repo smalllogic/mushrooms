@@ -18,23 +18,49 @@
 
     <article>
       <header class="mb-8">
-        <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl mb-4">
+        <div class="flex items-center space-x-2 text-sm text-emerald-600 font-bold uppercase tracking-wider mb-4">
+          <span><%= @article.article_category&.name %></span>
+          <% if @article.featured? %>
+            <span class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded text-[10px]">Featured</span>
+          <% end %>
+        </div>
+        <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl mb-6">
           <%= @article.title %>
         </h1>
-        <div class="flex items-center text-sm text-gray-500">
-          <time datetime="<%= @article.created_at.strftime('%Y-%m-%d') %>">
-            Published on <%= @article.created_at.strftime('%B %d, %Y') %>
-          </time>
+        <div class="flex items-center justify-between pb-8 border-b border-gray-100">
+          <div class="flex items-center space-x-4">
+            <div class="flex flex-col">
+              <span class="text-sm font-bold text-gray-900">Medical Mushroom Research</span>
+              <span class="text-xs text-gray-500"><%= @article.created_at.strftime('%B %d, %Y') %> · 5 min read</span>
+            </div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <!-- Social Share Buttons Placeholder -->
+            <button class="p-2 text-gray-400 hover:text-emerald-600 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z"/></svg>
+            </button>
+            <button class="p-2 text-gray-400 hover:text-emerald-600 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+            </button>
+          </div>
         </div>
       </header>
 
+      <% if @article.tags.present? %>
+        <div class="flex flex-wrap gap-2 mb-8">
+          <% @article.tag_list.each do |tag| %>
+            <%= link_to "##{tag}", articles_path(tag: tag), class: "text-xs font-medium text-emerald-600 hover:text-emerald-800 bg-emerald-50 px-2 py-1 rounded" %>
+          <% end %>
+        </div>
+      <% end %>
+
       <% if @article.summary.present? %>
-        <div class="prose prose-emerald lg:prose-xl mb-10 pb-10 border-b border-gray-100 italic text-gray-600">
+        <div class="bg-gray-50 border-l-4 border-emerald-500 p-6 mb-10 italic text-gray-700 text-lg leading-relaxed">
           <%= @article.summary %>
         </div>
       <% end %>
 
-      <div class="prose prose-emerald lg:prose-xl max-w-none text-gray-800 leading-relaxed trix-content">
+      <div class="prose prose-emerald lg:prose-xl max-w-none text-gray-800 leading-relaxed trix-content prose-headings:font-bold prose-a:text-emerald-600 hover:prose-a:text-emerald-800">
         <%= @article.content %>
       </div>
     </article>

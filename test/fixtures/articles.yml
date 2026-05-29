@@ -1,13 +1,15 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  title: MyString
+  title: Article One
+  slug: article-one
   summary: MyText
   content: MyText
   article_category: one
 
 two:
-  title: MyString
+  title: Article Two
+  slug: article-two
   summary: MyText
   content: MyText
   article_category: two
