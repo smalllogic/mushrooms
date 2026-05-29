@@ -1,0 +1,29 @@
+<div class="flex items-center space-x-4 py-2 hover:bg-gray-50 border-b border-gray-100">
+  <div style="padding-left: <%= category.depth * 2 %>rem" class="flex-1 flex items-center">
+    <% if category.children.any? %>
+      <span class="text-gray-400 mr-2">📂</span>
+    <% elsif category.is_leaf %>
+      <span class="text-emerald-500 mr-2">📄</span>
+    <% else %>
+      <span class="text-gray-300 mr-2">📁</span>
+    <% end %>
+
+    <span class="<%= 'font-semibold' if category.parent_id.nil? %> <%= 'text-emerald-700' if category.is_leaf %>">
+      <%= category.name %>
+    </span>
+    <span class="text-xs text-gray-400 ml-2">(<%= category.slug %>)</span>
+
+    <% if category.is_leaf %>
+      <span class="ml-2 px-2 py-0.5 bg-emerald-100 text-emerald-800 text-xs rounded-full">叶子分类</span>
+    <% end %>
+  </div>
+  <div class="flex space-x-2 pr-4">
+    <%= link_to "编辑", edit_admin_traditional_use_category_path(category), class: "text-blue-600 hover:text-blue-800 text-sm" %>
+    <%= button_to "删除", admin_traditional_use_category_path(category), method: :delete, data: { confirm: "确定删除该分类吗？" }, class: "text-red-600 hover:text-red-800 text-sm cursor-pointer" %>
+  </div>
+</div>
+<% if category.children.any? %>
+  <% category.children.each do |child| %>
+    <%= render partial: 'admin/traditional_use_categories/category_row', locals: { category: child } %>
+  <% end %>
+<% end %>

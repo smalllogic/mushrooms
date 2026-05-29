@@ -1,0 +1,80 @@
+<div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4 flex flex-col my-2">
+  <%= form_with(model: [:admin, @charity_education], local: true) do |f| %>
+    <% if @charity_education.errors.any? %>
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+        <ul>
+          <% @charity_education.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="-mx-3 md:flex mb-6">
+      <div class="md:w-1/2 px-3 mb-6 md:mb-0">
+        <%= f.label :title, "标题", class: "block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" %>
+        <%= f.text_field :title, class: "appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 mb-3" %>
+      </div>
+      <div class="md:w-1/2 px-3">
+        <%= f.label :charity_education_category_id, "分类", class: "block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" %>
+        <div class="relative">
+          <%= f.collection_select :charity_education_category_id, CharityEducationCategory.leaves.sort_by(&:full_path_name), :id, :full_path_name, { prompt: "选择最后一级分类" }, { class: "block appearance-none w-full bg-grey-lighter border border-grey-lighter text-grey-darker py-3 px-4 pr-8 rounded font-mono text-sm" } %>
+        </div>
+        <p class="text-gray-500 text-xs italic mt-2">提示：此处仅列出所有最后一级（叶子）分类。</p>
+      </div>
+    </div>
+
+    <div class="-mx-3 md:flex mb-6">
+      <div class="md:w-full px-3">
+        <%= f.label :summary, "简介", class: "block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" %>
+        <%= f.text_area :summary, rows: 3, class: "appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4" %>
+      </div>
+    </div>
+
+    <div class="-mx-3 md:flex mb-6">
+      <div class="md:w-full px-3">
+        <%= f.label :content, "内容", class: "block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" %>
+        <div class="prose prose-sm max-w-none text-gray-900" data-controller="trix-modifier">
+          <div class="text-[10px] text-gray-400 bg-gray-50 px-2 py-1 rounded border border-gray-100 italic mb-2 flex items-center justify-between">
+            <span><i class="fas fa-lightbulb text-amber-400 mr-1"></i> Tip: Select an image in the editor, then use the toolbar buttons (L/C/R) to align and the dropdown to resize.</span>
+          </div>
+          <%= f.rich_text_area :content, class: "appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4 min-h-[300px]" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-8 border-t border-gray-200 pt-6">
+      <h3 class="text-lg font-semibold text-gray-700 mb-4">SEO 信息</h3>
+      
+      <div class="-mx-3 md:flex mb-4">
+        <div class="md:w-1/2 px-3 mb-6 md:mb-0">
+          <%= f.label :slug, "URL Slug", class: "block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" %>
+          <%= f.text_field :slug, class: "appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4" %>
+        </div>
+        <div class="md:w-1/2 px-3">
+          <%= f.label :meta_title, "Meta Title", class: "block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" %>
+          <%= f.text_field :meta_title, placeholder: "留空则默认使用标题", class: "appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4" %>
+        </div>
+      </div>
+
+      <div class="-mx-3 md:flex mb-4">
+        <div class="md:w-full px-3">
+          <%= f.label :meta_keywords, "Meta Keywords", class: "block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" %>
+          <%= f.text_field :meta_keywords, placeholder: "关键词以英文逗号分隔", class: "appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4" %>
+        </div>
+      </div>
+
+      <div class="-mx-3 md:flex mb-4">
+        <div class="md:w-full px-3">
+          <%= f.label :meta_description, "Meta Description", class: "block uppercase tracking-wide text-grey-darker text-xs font-bold mb-2" %>
+          <%= f.text_area :meta_description, rows: 3, placeholder: "建议 160 字以内", class: "appearance-none block w-full bg-grey-lighter text-grey-darker border border-grey-lighter rounded py-3 px-4" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between">
+      <%= f.submit @charity_education.new_record? ? "创建" : "更新", class: "bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded cursor-pointer" %>
+      <%= link_to "返回列表", admin_charity_educations_path, class: "text-emerald-600 hover:text-emerald-800 text-sm font-bold" %>
+    </div>
+  <% end %>
+</div>

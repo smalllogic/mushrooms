@@ -1,0 +1,25 @@
+<% content_for :header do %>
+  Charity & Education 分类管理
+<% end %>
+
+<div class="flex justify-end mb-6">
+  <%= link_to "新建分类", new_admin_charity_education_category_path, class: "bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded transition duration-150 shadow" %>
+</div>
+
+<div class="bg-white shadow-md rounded-lg overflow-hidden">
+  <div class="bg-gray-50 border-b border-gray-200 px-6 py-3 flex font-bold text-gray-600 text-sm uppercase tracking-wider">
+    <div class="flex-1">分类层级</div>
+    <div class="w-32 text-right pr-4">操作</div>
+  </div>
+  <div class="divide-y divide-gray-100">
+    <% if @charity_education_categories.any? %>
+      <% @charity_education_categories.each do |category| %>
+        <%= render partial: 'admin/charity_education_categories/category_row', locals: { category: category } %>
+      <% end %>
+    <% else %>
+      <div class="py-12 text-center">
+        <p class="text-gray-500">暂无分类，请点击右上角新建。</p>
+      </div>
+    <% end %>
+  </div>
+</div>

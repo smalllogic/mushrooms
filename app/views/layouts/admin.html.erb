@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Admin Panel - MedicinalMushrooms</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <style>
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.2);
+      }
+    </style>
+    <%= javascript_importmap_tags %>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 font-sans leading-normal tracking-normal">
+    <div class="flex flex-col md:flex-row min-h-screen">
+      <!-- Sidebar -->
+      <aside class="bg-white border-r border-gray-200 shadow-sm h-16 fixed bottom-0 md:relative md:h-screen z-10 w-full md:w-64 flex-shrink-0">
+        <div class="md:w-64 md:fixed md:left-0 md:top-0 h-full flex flex-col">
+          <div class="px-6 py-6 border-b border-gray-100">
+            <h1 class="text-emerald-800 text-xl font-bold flex items-center">
+              <i class="fas fa-leaf mr-2 text-emerald-600"></i> Admin Panel
+            </h1>
+          </div>
+          
+          <nav class="flex-1 overflow-y-auto custom-scrollbar py-4">
+            <ul class="list-reset flex flex-row md:flex-col px-2">
+              <li class="mb-1">
+                <a href="<%= admin_path %>" class="group flex items-center py-2 px-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'dashboard' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-chart-line w-5 mr-3 <%= controller_name == 'dashboard' ? 'text-emerald-600' : 'text-gray-400 group-hover:text-emerald-500' %>"></i>
+                  <span>Dashboard</span>
+                </a>
+              </li>
+
+              <!-- Articles Section -->
+              <div class="px-4 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">General Content</div>
+              <li class="mb-1">
+                <a href="<%= admin_articles_path %>" class="group flex items-center py-2 px-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'articles' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-file-alt w-5 mr-3 <%= controller_name == 'articles' ? 'text-emerald-600' : 'text-gray-400 group-hover:text-emerald-500' %>"></i>
+                  <span>Articles</span>
+                </a>
+              </li>
+              <li class="mb-1">
+                <a href="<%= admin_article_categories_path %>" class="group flex items-center py-2 px-4 ml-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'article_categories' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-folder-tree w-5 mr-3 <%= controller_name == 'article_categories' ? 'text-emerald-600' : 'text-gray-300 group-hover:text-emerald-400' %>"></i>
+                  <span>Categories</span>
+                </a>
+              </li>
+
+              <!-- Species Section -->
+              <div class="px-4 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Biology</div>
+              <li class="mb-1">
+                <a href="<%= admin_species_index_path %>" class="group flex items-center py-2 px-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'species' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-leaf w-5 mr-3 <%= controller_name == 'species' ? 'text-emerald-600' : 'text-gray-400 group-hover:text-emerald-500' %>"></i>
+                  <span>Species Library</span>
+                </a>
+              </li>
+              <li class="mb-1">
+                <a href="<%= admin_species_categories_path %>" class="group flex items-center py-2 px-4 ml-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'species_categories' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-tags w-5 mr-3 <%= controller_name == 'species_categories' ? 'text-emerald-600' : 'text-gray-300 group-hover:text-emerald-400' %>"></i>
+                  <span>Categories</span>
+                </a>
+              </li>
+
+              <!-- Mushroom & Sources Section -->
+              <div class="px-4 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Sourcing</div>
+              <li class="mb-1">
+                <a href="<%= admin_mushroom_sources_path %>" class="group flex items-center py-2 px-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'mushroom_sources' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-vials w-5 mr-3 <%= controller_name == 'mushroom_sources' ? 'text-emerald-600' : 'text-gray-400 group-hover:text-emerald-500' %>"></i>
+                  <span>Mushroom Sources</span>
+                </a>
+              </li>
+              <li class="mb-1">
+                <a href="<%= admin_mushroom_source_categories_path %>" class="group flex items-center py-2 px-4 ml-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'mushroom_source_categories' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-boxes-stacked w-5 mr-3 <%= controller_name == 'mushroom_source_categories' ? 'text-emerald-600' : 'text-gray-300 group-hover:text-emerald-400' %>"></i>
+                  <span>Categories</span>
+                </a>
+              </li>
+
+              <!-- Industry Section -->
+              <div class="px-4 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Industrial</div>
+              <li class="mb-1">
+                <a href="<%= admin_processing_industries_path %>" class="group flex items-center py-2 px-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'processing_industries' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-industry w-5 mr-3 <%= controller_name == 'processing_industries' ? 'text-emerald-600' : 'text-gray-400 group-hover:text-emerald-500' %>"></i>
+                  <span>Processing</span>
+                </a>
+              </li>
+              <li class="mb-1">
+                <a href="<%= admin_processing_industry_categories_path %>" class="group flex items-center py-2 px-4 ml-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'processing_industry_categories' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-layer-group w-5 mr-3 <%= controller_name == 'processing_industry_categories' ? 'text-emerald-600' : 'text-gray-300 group-hover:text-emerald-400' %>"></i>
+                  <span>Categories</span>
+                </a>
+              </li>
+
+              <!-- Quality Section -->
+              <div class="px-4 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">Specialized</div>
+              <li class="mb-1">
+                <a href="<%= admin_testing_qualities_path %>" class="group flex items-center py-2 px-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'testing_qualities' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-microscope w-5 mr-3 <%= controller_name == 'testing_qualities' ? 'text-emerald-600' : 'text-gray-400 group-hover:text-emerald-500' %>"></i>
+                  <span>Testing & Quality</span>
+                </a>
+              </li>
+              <li class="mb-1">
+                <a href="<%= admin_testing_quality_categories_path %>" class="group flex items-center py-2 px-4 ml-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'testing_quality_categories' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-vial-circle-check w-5 mr-3 <%= controller_name == 'testing_quality_categories' ? 'text-emerald-600' : 'text-gray-300 group-hover:text-emerald-400' %>"></i>
+                  <span>Categories</span>
+                </a>
+              </li>
+              <li class="mb-1 mt-2">
+                <a href="<%= admin_traditional_uses_path %>" class="group flex items-center py-2 px-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'traditional_uses' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-book-medical w-5 mr-3 <%= controller_name == 'traditional_uses' ? 'text-emerald-600' : 'text-gray-400 group-hover:text-emerald-500' %>"></i>
+                  <span>Traditional Use</span>
+                </a>
+              </li>
+              <li class="mb-1">
+                <a href="<%= admin_traditional_use_categories_path %>" class="group flex items-center py-2 px-4 ml-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'traditional_use_categories' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-landmark w-5 mr-3 <%= controller_name == 'traditional_use_categories' ? 'text-emerald-600' : 'text-gray-300 group-hover:text-emerald-400' %>"></i>
+                  <span>Categories</span>
+                </a>
+              </li>
+
+              <li class="mb-1 mt-2">
+                <a href="<%= admin_clinical_uses_path %>" class="group flex items-center py-2 px-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'clinical_uses' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-stethoscope w-5 mr-3 <%= controller_name == 'clinical_uses' ? 'text-emerald-600' : 'text-gray-400 group-hover:text-emerald-500' %>"></i>
+                  <span>Clinical Use</span>
+                </a>
+              </li>
+              <li class="mb-1">
+                <a href="<%= admin_clinical_use_categories_path %>" class="group flex items-center py-2 px-4 ml-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'clinical_use_categories' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-microscope w-5 mr-3 <%= controller_name == 'clinical_use_categories' ? 'text-emerald-600' : 'text-gray-300 group-hover:text-emerald-400' %>"></i>
+                  <span>Categories</span>
+                </a>
+              </li>
+
+              <li class="mb-1 mt-2">
+                <a href="<%= admin_charity_educations_path %>" class="group flex items-center py-2 px-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'charity_educations' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-600 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-hand-holding-heart w-5 mr-3 <%= controller_name == 'charity_educations' ? 'text-emerald-600' : 'text-gray-400 group-hover:text-emerald-500' %>"></i>
+                  <span>Charity & Ed</span>
+                </a>
+              </li>
+              <li class="mb-1">
+                <a href="<%= admin_charity_education_categories_path %>" class="group flex items-center py-2 px-4 ml-4 text-sm font-medium rounded-lg transition-all duration-200 <%= controller_name == 'charity_education_categories' ? 'bg-emerald-50 text-emerald-700' : 'text-gray-500 hover:bg-gray-50 hover:text-emerald-600' %>">
+                  <i class="fas fa-graduation-cap w-5 mr-3 <%= controller_name == 'charity_education_categories' ? 'text-emerald-600' : 'text-gray-300 group-hover:text-emerald-400' %>"></i>
+                  <span>Categories</span>
+                </a>
+              </li>
+
+              <!-- System Section -->
+              <div class="px-4 mt-6 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider">System</div>
+              <li class="mb-4">
+                <%= link_to root_path, class: "group flex items-center py-2 px-4 text-sm font-medium rounded-lg text-gray-600 hover:bg-red-50 hover:text-red-600 transition-all duration-200" do %>
+                  <i class="fas fa-external-link-alt w-5 mr-3 text-gray-400 group-hover:text-red-500"></i>
+                  <span>Back to Site</span>
+                <% end %>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="p-4 border-t border-gray-100">
+            <div class="flex items-center">
+              <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-xs">
+                <%= current_user.email[0].upcase %>
+              </div>
+              <div class="ml-3 overflow-hidden">
+                <p class="text-xs font-medium text-gray-700 truncate"><%= current_user.email %></p>
+                <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-[10px] text-gray-400 hover:text-emerald-600" %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 flex flex-col min-w-0">
+        <!-- Top Header -->
+        <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-8 sticky top-0 z-10">
+          <h2 class="text-xl font-bold text-gray-800"><%= yield :header %></h2>
+          <div class="flex items-center space-x-4">
+            <!-- Optional Header Actions -->
+          </div>
+        </header>
+
+        <div class="p-8 overflow-y-auto">
+          <% if notice %>
+            <div class="bg-emerald-50 border-l-4 border-emerald-500 p-4 mb-6 rounded-r shadow-sm">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <i class="fas fa-check-circle text-emerald-500"></i>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm text-emerald-700 font-medium"><%= notice %></p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+          <% if alert %>
+            <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6 rounded-r shadow-sm">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <i class="fas fa-exclamation-circle text-red-500"></i>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm text-red-700 font-medium"><%= alert %></p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+
+          <%= yield %>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

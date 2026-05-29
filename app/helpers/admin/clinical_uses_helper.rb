@@ -1,0 +1,2 @@
+module Admin::ClinicalUsesHelper
+end

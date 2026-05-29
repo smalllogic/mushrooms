@@ -1,0 +1,2 @@
+module CharityEducationsHelper
+end

@@ -1,0 +1,2 @@
+module ClinicalUsesHelper
+end

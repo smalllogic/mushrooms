@@ -1,0 +1,36 @@
+<footer class="bg-gray-50 border-t border-gray-200">
+  <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">About</h3>
+        <p class="mt-4 text-base text-gray-500">
+          An independent educational platform led by Martin Powell and his team, focused on medicinal mushrooms and industry quality.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Links</h3>
+        <ul class="mt-4 space-y-4">
+          <li><a href="<%= species_index_path %>" class="text-base text-gray-500 hover:text-gray-900">Species Library</a></li>
+          <li><a href="<%= articles_path %>" class="text-base text-gray-500 hover:text-gray-900">Research Articles</a></li>
+          <li><a href="#" class="text-base text-gray-500 hover:text-gray-900">Privacy Policy</a></li>
+          <% if user_signed_in? %>
+            <% if current_user.admin? %>
+              <li><%= link_to "Admin", admin_path, class: "text-base text-emerald-600 font-bold hover:text-emerald-800" %></li>
+            <% end %>
+            <li><%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "text-base text-gray-500 hover:text-gray-900 cursor-pointer" %></li>
+          <% end %>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Stay Updated</h3>
+        <p class="mt-4 text-base text-gray-500">Subscribe for the latest research and clinical updates.</p>
+        <!-- Simple subscription placeholder -->
+      </div>
+    </div>
+    <div class="mt-8 border-t border-gray-200 pt-8">
+      <p class="text-base text-gray-400 xl:text-center">
+        &copy; <%= Time.now.year %> medicinalmushrooms.info. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,51 @@
+<% content_for :title, @article.meta_title.presence || @article.title %>
+<% content_for :meta_description, @article.meta_description.presence || @article.summary %>
+<% content_for :meta_keywords, @article.meta_keywords if @article.meta_keywords.present? %>
+
+<div class="bg-white min-h-screen py-12">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="mb-8" aria-label="Breadcrumb">
+      <ol class="flex items-center space-x-2 text-sm text-gray-500">
+        <li><a href="<%= articles_path %>" class="hover:text-emerald-600 transition-colors">Articles</a></li>
+        <li>
+          <svg class="h-5 w-5 flex-shrink-0 text-gray-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M5.555 17.776l8-16 .894.448-8 16-.894-.448z" />
+          </svg>
+        </li>
+        <li class="font-medium text-emerald-600"><%= @article.article_category.name if @article.article_category %></li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="mb-8">
+        <h1 class="text-4xl font-extrabold text-gray-900 tracking-tight sm:text-5xl mb-4">
+          <%= @article.title %>
+        </h1>
+        <div class="flex items-center text-sm text-gray-500">
+          <time datetime="<%= @article.created_at.strftime('%Y-%m-%d') %>">
+            Published on <%= @article.created_at.strftime('%B %d, %Y') %>
+          </time>
+        </div>
+      </header>
+
+      <% if @article.summary.present? %>
+        <div class="prose prose-emerald lg:prose-xl mb-10 pb-10 border-b border-gray-100 italic text-gray-600">
+          <%= @article.summary %>
+        </div>
+      <% end %>
+
+      <div class="prose prose-emerald lg:prose-xl max-w-none text-gray-800 leading-relaxed trix-content">
+        <%= @article.content %>
+      </div>
+    </article>
+
+    <div class="mt-12 pt-12 border-t border-gray-200">
+      <a href="<%= articles_path %>" class="text-emerald-600 hover:text-emerald-800 font-medium inline-flex items-center">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Back to articles
+      </a>
+    </div>
+  </div>
+</div>

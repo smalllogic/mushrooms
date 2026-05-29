@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  summary: MyText
+  content: MyText
+  testing_quality_category: one
+  slug: MyString
+  meta_title: MyString
+  meta_description: MyText
+  meta_keywords: MyString
+
+two:
+  title: MyString
+  summary: MyText
+  content: MyText
+  testing_quality_category: two
+  slug: MyString
+  meta_title: MyString
+  meta_description: MyText
+  meta_keywords: MyString

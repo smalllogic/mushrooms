@@ -1,0 +1,47 @@
+<% content_for :title, @charity_education.meta_title.presence || @charity_education.title %>
+<% content_for :meta_description, @charity_education.meta_description if @charity_education.meta_description.present? %>
+<% content_for :meta_keywords, @charity_education.meta_keywords if @charity_education.meta_keywords.present? %>
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <nav class="flex mb-8 text-sm text-gray-500" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+      <li><%= link_to "Home", root_path, class: "hover:text-emerald-600" %></li>
+      <li>
+        <svg class="w-4 h-4 mx-1" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+      </li>
+      <li><%= link_to "Charity & Education", charity_educations_path, class: "hover:text-emerald-600" %></li>
+      <% if @charity_education.charity_education_category %>
+        <li>
+          <svg class="w-4 h-4 mx-1" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+        </li>
+        <li class="font-medium"><%= @charity_education.charity_education_category.name %></li>
+      <% end %>
+    </ol>
+  </nav>
+
+  <article class="prose lg:prose-xl max-w-none">
+    <header class="mb-12 border-b border-gray-100 pb-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+        <%= @charity_education.title %>
+      </h1>
+
+      <% if @charity_education.summary.present? %>
+        <p class="text-xl text-gray-500 italic mb-6 leading-relaxed trix-content">
+          <%= @charity_education.summary %>
+        </p>
+      <% end %>
+
+      <div class="flex items-center text-sm text-gray-400">
+        <span class="mr-4">Published on <%= @charity_education.created_at.strftime("%B %d, %Y") %></span>
+      </div>
+    </header>
+
+    <div class="mt-8 text-gray-800 leading-relaxed trix-content">
+      <%= @charity_education.content %>
+    </div>
+  </article>
+
+  <div class="mt-16 pt-8 border-t border-gray-100">
+    <%= link_to "← Back to Charity & Education", charity_educations_path, class: "text-emerald-600 font-bold hover:text-emerald-700" %>
+  </div>
+</div>

@@ -1,0 +1,2 @@
+module TestingQualitiesHelper
+end

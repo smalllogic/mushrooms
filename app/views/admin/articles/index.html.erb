@@ -1,0 +1,60 @@
+<% content_for :header do %>
+  Articles
+<% end %>
+
+<div class="mb-6 flex justify-between items-center">
+  <p class="text-gray-500 text-sm">Manage your blog posts and informative articles.</p>
+  <%= link_to new_admin_article_path, class: "inline-flex items-center bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors shadow-sm" do %>
+    <i class="fas fa-plus mr-2 text-xs"></i> New Article
+  <% end %>
+</div>
+
+<div class="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
+  <table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+      <tr>
+        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Title</th>
+        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Category</th>
+        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Summary</th>
+        <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Created</th>
+        <th scope="col" class="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="bg-white divide-y divide-gray-200">
+      <% @articles.each do |article| %>
+        <tr class="hover:bg-gray-50 transition-colors">
+          <td class="px-6 py-4 whitespace-nowrap">
+            <div class="text-sm font-semibold text-gray-900"><%= article.title %></div>
+            <div class="text-xs text-gray-400 font-mono"><%= article.slug %></div>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+              <%= article.article_category&.name || "Uncategorized" %>
+            </span>
+          </td>
+          <td class="px-6 py-4">
+            <div class="text-sm text-gray-500 truncate max-w-xs"><%= article.summary %></div>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+            <%= article.created_at.strftime("%b %d, %Y") %>
+          </td>
+          <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+            <%= link_to edit_admin_article_path(article), class: "text-emerald-600 hover:text-emerald-900 mr-4" do %>
+              <i class="fas fa-edit"></i> Edit
+            <% end %>
+            <%= button_to admin_article_path(article), method: :delete, data: { turbo_confirm: 'Are you sure?' }, class: "inline-block text-red-400 hover:text-red-600" do %>
+              <i class="fas fa-trash"></i> Delete
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+      <% if @articles.empty? %>
+        <tr>
+          <td colspan="5" class="px-6 py-10 text-center text-gray-400 italic">
+            No articles found. Start by creating one!
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

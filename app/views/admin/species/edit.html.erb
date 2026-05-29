@@ -1,0 +1,5 @@
+<% content_for :header do %>
+  编辑物种: <%= @species.title %>
+<% end %>
+
+<%= render 'form', species: @species %>

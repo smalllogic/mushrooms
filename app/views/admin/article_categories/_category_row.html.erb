@@ -1,0 +1,35 @@
+<div class="flex items-center space-x-4 py-3 hover:bg-emerald-50/30 transition-colors border-b border-gray-50">
+  <div style="padding-left: <%= category.depth * 2 %>rem" class="flex-1 flex items-center">
+    <% if category.children.any? %>
+      <i class="fas fa-folder-open text-amber-400 mr-3 text-sm"></i>
+    <% elsif category.is_leaf %>
+      <i class="fas fa-file-lines text-emerald-400 mr-3 text-sm"></i>
+    <% else %>
+      <i class="fas fa-folder text-gray-300 mr-3 text-sm"></i>
+    <% end %>
+    
+    <span class="<%= 'font-bold text-gray-800' if category.parent_id.nil? %> <%= 'text-emerald-700 font-medium' if category.is_leaf %> <%= 'text-gray-600' unless category.parent_id.nil? || category.is_leaf %> text-sm">
+      <%= category.name %>
+    </span>
+    <span class="text-[10px] font-mono text-gray-400 ml-2"><%= category.slug %></span>
+    
+    <% if category.is_leaf %>
+      <span class="ml-3 px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider rounded-md">Leaf</span>
+    <% end %>
+  </div>
+
+  <div class="flex items-center space-x-4 pr-6">
+    <%= link_to edit_admin_article_category_path(category), class: "text-emerald-600 hover:text-emerald-800 text-xs font-semibold" do %>
+      <i class="fas fa-edit mr-1"></i> Edit
+    <% end %>
+    <%= button_to admin_article_category_path(category), method: :delete, data: { turbo_confirm: "Are you sure? This cannot be undone." }, class: "text-red-400 hover:text-red-600 text-xs font-semibold" do %>
+      <i class="fas fa-trash mr-1"></i> Delete
+    <% end %>
+  </div>
+</div>
+
+<% if category.children.any? %>
+  <% category.children.each do |child| %>
+    <%= render partial: 'admin/article_categories/category_row', locals: { category: child } %>
+  <% end %>
+<% end %>
